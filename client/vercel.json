@@ -14,6 +14,6 @@
     }
   ],
   "env": {
-    "VITE_API_URL": "@taskflow_api_url"
+    "VITE_API_URL": "https://taskflow-chnk.onrender.com/api"
   }
 }
