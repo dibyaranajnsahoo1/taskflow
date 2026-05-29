@@ -121,7 +121,7 @@ export default function Login() {
             Create one free
           </Link>
         </motion.p>
-          <div className="flex items-center justify-center min-h-screen text-center px-4">
+          <div className="flex items-center justify-center text-center">
       <div>
         <h1 className="text-2xl font-bold mb-4">
           Example Admin Credentials
