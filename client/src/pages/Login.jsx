@@ -122,6 +122,22 @@ export default function Login() {
           </Link>
         </motion.p>
       </div>
+      <div className="flex items-center justify-center min-h-screen text-center px-4">
+      <div>
+        <h1 className="text-2xl font-bold mb-4">
+          Example Admin Credentials
+        </h1>
+
+        <div className="bg-slate-100 p-4 rounded-lg inline-block text-left">
+          <p>
+            <span className="font-semibold">Email:</span> admin@taskflow.com
+          </p>
+          <p>
+            <span className="font-semibold">Password:</span> Admin@12345
+          </p>
+        </div>
+      </div>
+    </div>
     </div>
   );
 }
