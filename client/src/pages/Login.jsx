@@ -10,27 +10,43 @@ import toast from 'react-hot-toast';
 
 export default function Login() {
   const { login } = useAuth();
-  const navigate  = useNavigate();
-  const location  = useLocation();
-  const from      = location.state?.from?.pathname || '/dashboard';
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || '/dashboard';
+
   const [showPw, setShowPw] = useState(false);
 
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '', remember: false }
+    defaultValues: {
+      email: '',
+      password: '',
+      remember: false,
+    },
   });
 
   const onSubmit = async (data) => {
     try {
-      await login({ email: data.email, password: data.password });
+      await login({
+        email: data.email,
+        password: data.password,
+      });
+
       navigate(from, { replace: true });
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Login failed');
+      toast.error(
+        err?.response?.data?.message || 'Login failed'
+      );
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-50 via-white to-surface-100 flex items-center justify-center p-4">
+    <div className="auth-page">
       <div className="w-full max-w-md">
         {/* Logo */}
         <motion.div
@@ -38,107 +54,158 @@ export default function Login() {
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center mb-8"
         >
-          <div className="w-12 h-12 bg-brand-600 rounded-2xl flex items-center justify-center shadow-lg mb-3">
-            <Zap size={24} className="text-white" />
+          <div className="w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center shadow-lg mb-3">
+            <Zap size={28} className="text-white" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-gray-900">TaskFlow</h1>
-          <p className="text-sm text-gray-500 mt-1">Sign in to your workspace</p>
+
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            TaskFlow
+          </h1>
+
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+            Sign in to your workspace
+          </p>
         </motion.div>
 
-        {/* Card */}
+        {/* Login Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: .1 }}
+          transition={{ delay: 0.1 }}
           className="card p-8 shadow-modal"
         >
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-5"
+          >
+            {/* Email */}
             <div>
-              <label className="label">Email</label>
+              <label className="label">
+                Email
+              </label>
+
               <input
                 {...register('email')}
                 type="email"
-                className={`input ${errors.email ? 'border-red-400 focus:border-red-400 focus:ring-red-100' : ''}`}
                 placeholder="you@example.com"
                 autoComplete="email"
+                className={`input ${errors.email ? 'input-error' : ''}`}
               />
-              {errors.email && <p className="mt-1.5 text-xs text-red-500">{errors.email.message}</p>}
+
+              {errors.email && (
+                <p className="mt-1 text-xs text-red-500">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
+            {/* Password */}
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="label mb-0">Password</label>
-              </div>
+              <label className="label">
+                Password
+              </label>
+
               <div className="relative">
                 <input
                   {...register('password')}
                   type={showPw ? 'text' : 'password'}
-                  className={`input pr-10 ${errors.password ? 'border-red-400' : ''}`}
                   placeholder="••••••••"
                   autoComplete="current-password"
+                  className={`input pr-10 ${errors.password ? 'input-error' : ''}`}
                 />
+
                 <button
                   type="button"
                   onClick={() => setShowPw(!showPw)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                 >
-                  {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPw ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
                 </button>
               </div>
-              {errors.password && <p className="mt-1.5 text-xs text-red-500">{errors.password.message}</p>}
+
+              {errors.password && (
+                <p className="mt-1 text-xs text-red-500">
+                  {errors.password.message}
+                </p>
+              )}
             </div>
 
+            {/* Remember */}
             <div className="flex items-center gap-2">
               <input
                 {...register('remember')}
-                type="checkbox"
                 id="remember"
-                className="w-4 h-4 rounded border-surface-300 text-brand-600 focus:ring-brand-400"
+                type="checkbox"
+                className="w-4 h-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
               />
-              <label htmlFor="remember" className="text-sm text-gray-600 select-none cursor-pointer">
+
+              <label
+                htmlFor="remember"
+                className="text-sm text-gray-600 dark:text-gray-400 cursor-pointer"
+              >
                 Remember me for 7 days
               </label>
             </div>
 
-            <button type="submit" disabled={isSubmitting} className="btn-primary w-full justify-center py-2.5">
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-primary w-full justify-center py-2.5"
+            >
               {isSubmitting ? (
-                <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
               ) : (
-                <><LogIn size={16} /> Sign in</>
+                <>
+                  <LogIn size={18} />
+                  Sign In
+                </>
               )}
             </button>
           </form>
+
+          {/* Demo Credentials */}
+          <div className="mt-6 border-t border-surface-200 dark:border-gray-800 pt-6">
+            <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl p-4">
+              <h3 className="font-semibold text-red-700 dark:text-red-400 mb-3 text-center">
+                Demo Admin Credentials
+              </h3>
+
+              <div className="space-y-2 text-sm text-red-600 dark:text-red-300">
+                <p>
+                  <span className="font-semibold text-red-800 dark:text-red-200">Email:</span>{' '}
+                  admin@taskflow.com
+                </p>
+
+                <p>
+                  <span className="font-semibold text-red-800 dark:text-red-200">Password:</span>{' '}
+                  Admin@12345
+                </p>
+              </div>
+            </div>
+          </div>
         </motion.div>
 
+        {/* Register Link */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: .2 }}
-          className="text-center text-sm text-gray-500 mt-6"
+          transition={{ delay: 0.2 }}
+          className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6"
         >
           Don't have an account?{' '}
-          <Link to="/register" className="text-brand-600 font-semibold hover:underline">
+          <Link
+            to="/register"
+            className="text-brand-600 font-semibold hover:underline"
+          >
             Create one free
           </Link>
         </motion.p>
-          <div className="flex items-center justify-center text-center">
-      <div>
-        <h1 className="text-2xl font-bold mb-4">
-          Example Admin Credentials
-        </h1>
-
-        <div className="bg-slate-100 p-4 rounded-lg inline-block text-left">
-          <p>
-            <span className="font-semibold">Email:</span> admin@taskflow.com
-          </p>
-          <p>
-            <span className="font-semibold">Password:</span> Admin@12345
-          </p>
-        </div>
       </div>
-    </div>
-      </div>
-    
     </div>
   );
 }

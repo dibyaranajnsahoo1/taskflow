@@ -80,7 +80,7 @@ export default function TaskModal({ open, onClose, task = null }) {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200">
-              <h2 className="font-display font-bold text-gray-900">{isEdit ? 'Edit Task' : 'New Task'}</h2>
+              <h2 className="font-display font-bold text-gray-900 dark:text-white">{isEdit ? 'Edit Task' : 'New Task'}</h2>
               <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-surface-100 text-gray-400">
                 <X size={18} />
               </button>

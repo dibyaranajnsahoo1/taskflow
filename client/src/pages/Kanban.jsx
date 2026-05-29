@@ -33,7 +33,7 @@ function KanbanCard({ task }) {
       )}
     >
       <div className="flex items-start justify-between gap-2 mb-2">
-        <p className="text-sm font-medium text-gray-800 leading-snug line-clamp-2">{task.title}</p>
+        <p className="text-sm font-medium text-gray-800 dark:text-white leading-snug line-clamp-2">{task.title}</p>
         <span className={cn('badge border flex-shrink-0', priority.color, priority.bg, priority.border)}>
           {priority.label}
         </span>
@@ -44,7 +44,7 @@ function KanbanCard({ task }) {
       {task.tags?.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {task.tags.slice(0, 3).map(tag => (
-            <span key={tag} className="text-[10px] px-1.5 py-0.5 bg-surface-100 text-gray-500 rounded-full">#{tag}</span>
+            <span key={tag} className="text-[10px] px-1.5 py-0.5 bg-surface-100 dark:bg-gray-800 text-gray-500 dark:text-gray-300 rounded-full">#{tag}</span>
           ))}
         </div>
       )}
@@ -87,8 +87,8 @@ export default function Kanban() {
     <div className="p-6 h-full flex flex-col">
       <div className="flex items-center justify-between mb-6 flex-shrink-0">
         <div>
-          <h1 className="font-display text-2xl font-bold text-gray-900">Kanban Board</h1>
-          <p className="text-sm text-gray-500 mt-0.5">Drag tasks between columns to update status</p>
+          <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white">Kanban Board</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Drag tasks between columns to update status</p>
         </div>
         <button onClick={() => setModalOpen(true)} className="btn-primary">
           <Plus size={16} /> New Task
@@ -122,8 +122,8 @@ export default function Kanban() {
               >
                 <div className={`card border-t-2 ${col.color} flex flex-col min-h-0`}>
                   {/* Column header */}
-                  <div className="flex items-center justify-between p-4 border-b border-surface-100 flex-shrink-0">
-                    <span className="font-semibold text-sm text-gray-700">{col.label}</span>
+                  <div className="flex items-center justify-between p-4 border-b border-surface-100 dark:border-gray-800 flex-shrink-0">
+                    <span className="font-semibold text-sm text-gray-700 dark:text-white">{col.label}</span>
                     <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${col.count_color}`}>
                       {col.tasks.length}
                     </span>
@@ -152,7 +152,7 @@ export default function Kanban() {
           <DragOverlay>
             {activeTask && (
               <div className="card p-3.5 shadow-modal rotate-2 opacity-90 w-72">
-                <p className="text-sm font-medium text-gray-800">{activeTask.title}</p>
+                <p className="text-sm font-medium text-gray-800 dark:text-white">{activeTask.title}</p>
               </div>
             )}
           </DragOverlay>

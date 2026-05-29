@@ -31,7 +31,7 @@ export default function CalendarView() {
     <div className="p-6 max-w-5xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-gray-900">Calendar</h1>
+          <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white">Calendar</h1>
           <p className="text-sm text-gray-500 mt-0.5">Tasks by due date</p>
         </div>
         <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function CalendarView() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="card p-4">
           {selectedDay ? (
             <>
-              <h3 className="font-semibold text-gray-900 mb-1">{format(selectedDay, 'EEEE, MMM d')}</h3>
+              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{format(selectedDay, 'EEEE, MMM d')}</h3>
               <p className="text-xs text-gray-400 mb-4">{selectedTasks.length} task{selectedTasks.length !== 1 ? 's' : ''} due</p>
               {selectedTasks.length > 0 ? (
                 <div className="space-y-2">

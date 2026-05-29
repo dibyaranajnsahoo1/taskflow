@@ -62,7 +62,7 @@ export default function Tasks() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-gray-900">Tasks</h1>
+          <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white">Tasks</h1>
           <p className="text-sm text-gray-500 mt-0.5">{pagination.total} task{pagination.total !== 1 ? 's' : ''} total</p>
         </div>
         <button onClick={() => { setEditTask(null); setModalOpen(true); }} className="btn-primary">

@@ -38,7 +38,7 @@ export default function Activity() {
   return (
     <div className="p-6 max-w-2xl mx-auto">
       <div className="mb-6">
-        <h1 className="font-display text-2xl font-bold text-gray-900">Activity Log</h1>
+        <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white">Activity Log</h1>
         <p className="text-sm text-gray-500 mt-0.5">Your recent actions and events</p>
       </div>
 

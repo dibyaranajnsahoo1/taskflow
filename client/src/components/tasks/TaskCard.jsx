@@ -80,7 +80,7 @@ export default function TaskCard({ task, compact = false, onEdit, selected, onSe
           {/* Body */}
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2">
-              <p className={cn('font-medium text-sm leading-snug dark:text-gray-100', isDone && 'line-through text-gray-400')}>
+              <p className={cn('font-medium text-sm leading-snug dark:text-white', isDone && 'line-through text-gray-400 dark:text-gray-500')}>
                 {task.title}
               </p>
 
