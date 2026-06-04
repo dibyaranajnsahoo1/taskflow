@@ -168,26 +168,7 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Demo Credentials */}
-          <div className="mt-6 border-t border-surface-200 dark:border-gray-800 pt-6">
-            <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl p-4">
-              <h3 className="font-semibold text-red-700 dark:text-red-400 mb-3 text-center">
-                Demo Admin Credentials
-              </h3>
-
-              <div className="space-y-2 text-sm text-red-600 dark:text-red-300">
-                <p>
-                  <span className="font-semibold text-red-800 dark:text-red-200">Email:</span>{' '}
-                  admin@taskflow.com
-                </p>
-
-                <p>
-                  <span className="font-semibold text-red-800 dark:text-red-200">Password:</span>{' '}
-                  Admin@12345
-                </p>
-              </div>
-            </div>
-          </div>
+          {/* Demo Credentials Removed */}
         </motion.div>
 
         {/* Register Link */}

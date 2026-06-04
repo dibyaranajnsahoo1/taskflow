@@ -201,10 +201,9 @@ export default function Tasks() {
           </div>
           <p className="font-semibold text-gray-600">{hasActiveFilters ? 'No tasks match your filters' : 'No tasks yet'}</p>
           <p className="text-sm text-gray-400 mt-1">{hasActiveFilters ? 'Try clearing filters' : 'Create your first task to get started'}</p>
-          {hasActiveFilters
-            ? <button onClick={clearFilters} className="btn-secondary mt-4">Clear filters</button>
-            : <button onClick={() => setModalOpen(true)} className="btn-primary mt-4"><Plus size={15} /> Create task</button>
-          }
+          {hasActiveFilters && (
+            <button onClick={clearFilters} className="btn-secondary mt-4">Clear filters</button>
+          )}
         </div>
       )}
 
